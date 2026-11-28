@@ -1,0 +1,51 @@
+from odoo import models, fields
+
+
+class PropertyVisit(models.Model):
+    _name = "real.estate.visit"
+    _description = "Property Visit"
+
+    property_id = fields.Many2one(
+        comodel_name="real.estate.property",
+        string="Property",
+        required=True,
+    )
+
+    customer_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="Customer",
+        required=True,
+    )
+
+    agent_id = fields.Many2one(
+        comodel_name="res.users",
+        string="Agent",
+        required=True,
+    )
+
+    visit_date = fields.Datetime(
+        string="Visit Date",
+        required=True,
+    )
+
+    status = fields.Selection(
+        selection=[
+            ("scheduled", "Scheduled"),
+            ("completed", "Completed"),
+            ("cancelled", "Cancelled"),
+            ("no_show", "No-show"),
+        ],
+        string="Status",
+        required=True,
+        default="scheduled",
+    )
+
+    visit_ids = fields.One2many(
+        comodel_name="real.estate.visit",
+        inverse_name="property_id",
+        string="Visits",
+    )
+
+    notes = fields.Text(
+        string="Notes"
+    )

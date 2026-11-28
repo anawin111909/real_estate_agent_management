@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+<!-- Property Kanban View -->
+<record id="view_real_estate_property_kanban" model="ir.ui.view">
+    <field name="name">real.estate.property.kanban</field>
+    <field name="model">real.estate.property</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <field name="name"/>
+            <field name="property_code"/>
+            <field name="price"/>
+            <field name="status"/>
+            <field name="image"/>
+            <field name="visit_count"/>
+
+            <templates>
+                <t t-name="card">
+                    <div class="oe_kanban_global_click">
+
+                        <div>
+                            <field name="image" widget="image"/>
+                        </div>
+
+                        <div>
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+                        </div>
+
+                        <div>
+                            <field name="property_code"/>
+                        </div>
+
+                        <div>
+                            £ <field name="price"/>
+                        </div>
+
+                        <div>
+                            Status: <field name="status"/>
+                        </div>
+
+                        <div>
+                            Visits: <field name="visit_count"/>
+                        </div>
+
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+
+    <!-- Property Form View -->
+    <record id="view_real_estate_property_form" model="ir.ui.view">
+        <field name="name">real.estate.property.form</field>
+        <field name="model">real.estate.property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="property_code"/>
+                            <field name="name"/>
+                            <field name="owner_id"/>
+                            <field name="price"/>
+                            <field name="status"/>
+                        </group>
+
+                        <group>
+                            <field name="address"/>
+                            <field name="image"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="description"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Property Action -->
+    <record id="action_real_estate_property" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">real.estate.property</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+
+    <!-- Main Menu -->
+    <menuitem
+        id="menu_real_estate_root"
+        name="Real Estate"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_real_estate_property"
+        name="Properties"
+        parent="menu_real_estate_root"
+        action="action_real_estate_property"
+        sequence="10"
+    />
+
+</odoo>
