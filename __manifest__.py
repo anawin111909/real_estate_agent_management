@@ -15,6 +15,7 @@
         'security/ir.model.access.csv',
         'views/property_views.xml',
         'views/visit_views.xml',
+        'data/ir_sequence_data.xml',
     ],
     'installable': True,
     'application': True,

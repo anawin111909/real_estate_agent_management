@@ -1,4 +1,5 @@
-from odoo import models, fields
+from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class PropertyVisit(models.Model):
@@ -49,3 +50,20 @@ class PropertyVisit(models.Model):
     notes = fields.Text(
         string="Notes"
     )
+
+    @api.constrains("visit_date", "status")
+    def _check_visit_date(self):
+        for visit in self:
+            if not visit.visit_date:
+                continue
+            now = fields.Datetime.now()
+
+            if visit.status == "scheduled" and visit.visit_date < now:
+                raise ValidationError(
+                    "Scheduled visits cannot be in the past."
+                )
+            
+            if visit.status == "completed" and visit.visit_date > now:
+                raise ValidationError(
+                    "Completed visits cannot be in the future."
+                )

@@ -5,6 +5,12 @@ class Property(models.Model):
     _name = "real.estate.property"
     _description = "Property"
 
+
+    _property_code_unique = models.Constraint(
+                "UNIQUE(property_code)",
+                "Property code must be unique.",
+    )
+
     name = fields.Char (
         string="Name",
         required=True
@@ -13,7 +19,19 @@ class Property(models.Model):
     property_code = fields.Char(
         string="Property Code",
         required=True,
+        readonly=True,
+        copy=False,
+        default="New"
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("property_code", "New") == "New":
+                vals["property_code"] = self.env["ir.sequence"].next_by_code(
+                    "real.estate.property"
+                )
+        return super().create(vals_list)
 
     address = fields.Text(
         string="Address",

@@ -2,6 +2,71 @@
 
 <odoo>
 
+    <!-- Property Visit Search View -->
+    <record id="view_real_estate_visit_search" model="ir.ui.view">
+        <field name="name">real.estate.visit.search</field>
+        <field name="model">real.estate.visit</field>
+        <field name="arch" type="xml">
+
+            <search>
+
+                <field name="property_id"/>
+                <field name="customer_id"/>
+                <field name="agent_id"/>
+
+                <separator/>
+
+                <filter
+                    name="filter_scheduled"
+                    string="Scheduled"
+                    domain="[('status', '=', 'scheduled')]"
+                />
+
+                <filter
+                    name="filter_completed"
+                    string="Completed"
+                    domain="[('status', '=', 'completed')]"
+                />
+
+                <filter
+                    name="filter_canceled"
+                    string="Cancelled"
+                    domain="[('status', '=', 'cancelled')]"
+                />
+
+                <filter
+                    name="filter_no_show"
+                    string="No Show"
+                    domain="[('status', '=', 'no_show')]"
+                />
+
+                <group>
+
+                    <filter
+                        name="group_by_status"
+                        string="Status"
+                        context="{'group_by': 'status'}"
+                    />
+
+                    <filter
+                        name="group_by_property"
+                        string="Property"
+                        context="{'group_by': 'property_id'}"
+                    />
+
+                    <filter
+                        name="group_by_agent"
+                        string="Agent"
+                        context="{'group_by': 'agent_id'}"
+                    />
+
+                </group>
+
+            </search>
+
+        </field>
+    </record>
+
     <!-- Property Visit List View -->
     <record id="view_real_estate_visit_list" model="ir.ui.view">
         <field name="name">real.estate.visit.list</field>
@@ -54,6 +119,7 @@
         <field name="name">Property Visits</field>
         <field name="res_model">real.estate.visit</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_real_estate_visit_search"/>
     </record>
 
 
