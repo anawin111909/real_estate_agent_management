@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <template
+        id="property_listing"
+        name="Property Listing"
+    >
+
+        <t t-call="website.layout">
+
+            <div class="container py-5">
+
+                <h1 class="mb-4">
+                    Properties
+                </h1>
+
+                <p>
+                    Properties found:
+                    <t t-esc="property_count"/>
+                </p>
+
+                <div class="row">
+
+                    <t t-foreach="properties" t-as="property">
+
+                        <div class="col-lg-4 col-md-6 mb-4">
+
+                        <a
+                            t-att-href="'/properties/%s' % property.id"
+                            class="text-decoration-none text-dark"
+                        >
+                            <div class="card h-100">
+
+                                <img
+                                    t-att-src="'/web/image/real.estate.property/%s/image' % property.id"
+                                    class="card-img-top"
+                                    style="height: 250px; object-fit: cover;"
+                                />
+
+                                <div class="card-body">
+
+                                    <h5 class="card-title">
+                                        <t t-esc="property.name"/>
+                                    </h5>
+
+                                    <p class="card-text">
+                                        £ <t t-esc="property.price"/>
+                                    </p>
+
+                                    <p class="card-text">
+                                        <t t-esc="property.address"/>
+                                    </p>
+
+                                    <span class="badge bg-success">
+                                        <t t-esc="property.status"/>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        </div>
+
+                    </t>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+    <template
+    id="property_detail"
+    name="Property Detail"
+>
+
+    <t t-call="website.layout">
+
+        <div class="container py-5">
+
+            <!-- Property Header -->
+            <div class="row align-items-start">
+
+                <!-- Property Image -->
+                <div class="col-lg-7 mb-4">
+
+                    <img
+                        t-att-src="'/web/image/real.estate.property/%s/image' % property.id"
+                        class="img-fluid rounded shadow-sm"
+                        style="width: 100%; max-height: 500px; object-fit: cover;"
+                    />
+
+                </div>
+
+                <!-- Main Property Information -->
+                <div class="col-lg-5">
+
+                    <h1 class="mb-2">
+                        <t t-esc="property.name"/>
+                    </h1>
+
+                    <p class="text-muted mb-4">
+                        <t t-esc="property.property_code"/>
+                    </p>
+
+                    <!-- Price -->
+                    <h2 class="mb-4">
+                        £ <t t-esc="property.price"/>
+                    </h2>
+
+                    <!-- Address -->
+                    <div class="mb-4">
+
+                        <h5>Address</h5>
+
+                        <p>
+                            <t t-esc="property.address"/>
+                        </p>
+
+                    </div>
+
+                    <!-- Status -->
+                    <div>
+
+                        <h5>Status</h5>
+
+                        <span class="badge bg-success">
+                            <t t-esc="property.status"/>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Book a Viewing -->
+            <div class="mt-4">
+
+                <a
+                    t-att-href="'/appointment?property_id=%s' % property.id"
+                    class="btn btn-primary btn-lg"
+                >
+                    Book a Viewing
+                </a>
+
+            </div>
+
+            <!-- Description -->
+            <div class="row mt-5">
+
+                <div class="col-12">
+
+                    <h2 class="mb-3">
+                        Description
+                    </h2>
+
+                    <p>
+                        <t t-esc="property.description"/>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Property Information -->
+            <div class="row mt-5">
+
+                <div class="col-12">
+
+                    <h2 class="mb-4">
+                        Property Information
+                    </h2>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <tbody>
+
+                                <tr>
+                                    <th>Property Code</th>
+                                    <td>
+                                        <t t-esc="property.property_code"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Price</th>
+                                    <td>
+                                        £ <t t-esc="property.price"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        <t t-esc="property.status"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</template>
+
+</odoo>
