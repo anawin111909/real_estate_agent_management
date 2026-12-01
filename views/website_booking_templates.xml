@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Booking appointment Page -->
+
+    <template
+        id="property_appointment"
+        name="Property Appointment"
+    >
+
+        <t t-call="website.layout">
+
+            <div class="container py-5">
+
+                <!-- Page Title -->
+                <div class="text-center mb-5">
+
+                    <h1 class="display-5 fw-bold">
+                        Book a Viewing
+                    </h1>
+
+                    <p class="text-muted">
+                        Schedule a viewing for this property
+                    </p>
+
+                </div>
+
+
+                <!-- Property Card -->
+                <div
+                    class="card shadow-sm border-0 mx-auto"
+                    style="max-width: 850px;"
+                >
+
+                    <!-- Property Image -->
+                    <t t-if="property.image">
+
+                        <img
+                            t-att-src="'/web/image/real.estate.property/%s/image' % property.id"
+                            class="card-img-top"
+                            style="
+                                width: 100%;
+                                height: 420px;
+                                object-fit: cover;
+                            "
+                        />
+
+                    </t>
+
+
+                    <!-- Property Information -->
+                    <div class="card-body p-4 p-md-5">
+
+                        <h2 class="fw-bold mb-3">
+                            <t t-esc="property.name"/>
+                        </h2>
+
+                        <p class="text-muted mb-2">
+
+                            <strong>
+                                Property Code:
+                            </strong>
+
+                            <t t-esc="property.property_code"/>
+
+                        </p>
+
+
+                        <h3 class="mb-3">
+
+                            £
+                            <t t-esc="property.price"/>
+
+                        </h3>
+
+
+                        <div class="mb-3">
+
+                            <strong>
+                                Address
+                            </strong>
+
+                            <p class="text-muted mb-0">
+                                <t t-esc="property.address"/>
+                            </p>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <strong>
+                                Status
+                            </strong>
+
+                            <span class="badge bg-success ms-2">
+
+                                <t t-esc="property.status"/>
+
+                            </span>
+
+                        </div>
+
+
+                        <hr class="my-4"/>
+
+
+                        <!-- Customer Form -->
+
+                        <h3 class="mb-4">
+                            Your Information
+                        </h3>
+
+
+                        <form
+                            action="/appointment/continue"
+                            method="post"
+                        >
+
+                        <!-- CSRF Token -->
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            t-att-value="request.csrf_token()"
+                        />
+
+                            <!-- Property ID -->
+
+                            <input
+                                type="hidden"
+                                name="property_id"
+                                t-att-value="property.id"
+                            />
+
+
+                            <!-- Name -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Your Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control form-control-lg"
+                                    placeholder="Enter your full name"
+                                    required="required"
+                                />
+
+                            </div>
+
+
+                            <!-- Email -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control form-control-lg"
+                                    placeholder="example@email.com"
+                                    required="required"
+                                />
+
+                            </div>
+
+
+                            <!-- Phone -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    class="form-control form-control-lg"
+                                    placeholder="+44 7XXX XXXXXX"
+                                />
+
+                            </div>
+
+                            <!-- Viewing Date -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Preferred Viewing Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="visit_date"
+                                    class="form-control form-control-lg"
+                                    required="required"
+                                />
+
+                            </div>
+
+
+                            <!-- Viewing Time -->
+
+                            <div class="mb-4">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Preferred Viewing Time
+                                </label>
+
+                                <input
+                                    type="time"
+                                    name="visit_time"
+                                    class="form-control form-control-lg"
+                                    required="required"
+                                />
+
+                            </div>
+
+
+                            <!-- Notes -->
+
+                            <div class="mb-4">
+
+                                <label
+                                    class="form-label fw-semibold"
+                                >
+                                    Notes
+                                </label>
+
+                                <textarea
+                                    name="notes"
+                                    class="form-control"
+                                    rows="4"
+                                    placeholder="Anything you would like us to know?"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- Continue -->
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg px-4"
+                            >
+                                Continue
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+
+    </template>
+
+        <!-- Booking Confirmation Page -->
+
+    <template
+        id="property_appointment_confirmation"
+        name="Property Appointment Confirmation"
+    >
+
+        <t t-call="website.layout">
+
+            <div class="container py-5">
+
+                <div
+                    class="card shadow-sm border-0 mx-auto"
+                    style="max-width: 750px;"
+                >
+
+                    <div class="card-body p-5 text-center">
+
+                        <!-- Success Icon -->
+
+                        <div class="mb-4">
+
+                            <div
+                                class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center"
+                                style="
+                                    width: 70px;
+                                    height: 70px;
+                                    font-size: 32px;
+                                "
+                            >
+                                ✓
+                            </div>
+
+                        </div>
+
+
+                        <!-- Title -->
+
+                        <h1 class="fw-bold mb-3">
+                            Booking Confirmed
+                        </h1>
+
+
+                        <p class="text-muted mb-4">
+                            Your property viewing has been successfully booked.
+                        </p>
+
+
+                        <!-- Booking Information -->
+
+                        <div class="text-start border rounded p-4 mb-4">
+
+                            <h3 class="fw-bold mb-3">
+
+                                <t t-esc="property.name"/>
+
+                            </h3>
+
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Property Code:
+                                </strong>
+
+                                <t t-esc="property.property_code"/>
+
+                            </p>
+
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Customer:
+                                </strong>
+
+                                <t t-esc="partner.name"/>
+
+                            </p>
+
+
+                            <hr/>
+
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Viewing Date:
+                                </strong>
+
+                                <t t-esc="visit.visit_date"/>
+
+                            </p>
+
+
+                            <p class="mb-0">
+
+                                <strong>
+                                    Status:
+                                </strong>
+
+                                <span class="badge bg-warning text-dark">
+
+                                    <t t-esc="visit.status"/>
+
+                                </span>
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Message -->
+
+                        <p class="text-muted mb-4">
+
+                            We look forward to seeing you at the property.
+
+                        </p>
+
+
+                        <!-- Back Button -->
+
+                        <a
+                            href="/properties"
+                            class="btn btn-primary btn-lg px-4"
+                        >
+                            Back to Properties
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+</odoo>

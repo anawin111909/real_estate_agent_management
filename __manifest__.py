@@ -11,6 +11,7 @@
     'depends': [
         'base',
         'website',
+        'calendar',
     ],
     'data': [
         'security/ir.model.access.csv',
@@ -18,6 +19,7 @@
         'views/visit_views.xml',
         'data/ir_sequence_data.xml',
         'views/website_property_templates.xml',
+        'views/website_booking_templates.xml',
     ],
     'installable': True,
     'application': True,

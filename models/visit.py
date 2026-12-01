@@ -21,7 +21,6 @@ class PropertyVisit(models.Model):
     agent_id = fields.Many2one(
         comodel_name="res.users",
         string="Agent",
-        required=True,
     )
 
     visit_date = fields.Datetime(
@@ -50,6 +49,13 @@ class PropertyVisit(models.Model):
     notes = fields.Text(
         string="Notes"
     )
+
+    calendar_event_id = fields.Many2one(
+    comodel_name="calendar.event",
+    string="Calendar Event",
+    readonly=True,
+    copy=False,
+)
 
     @api.constrains("visit_date", "status")
     def _check_visit_date(self):

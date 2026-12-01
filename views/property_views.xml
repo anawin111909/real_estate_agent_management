@@ -13,6 +13,7 @@
                 <field name="name"/>
                 <field name="property_code"/>
                 <field name="owner_id"/>
+                <field name="agent_id"/>
 
                 <separator/>
 
@@ -113,6 +114,7 @@
                             <field name="property_code"/>
                             <field name="name"/>
                             <field name="owner_id"/>
+                            <field name="agent_id"/>
                             <field name="price"/>
                             <field name="status"/>
                         </group>
@@ -138,6 +140,22 @@
                                     <field name="agent_id"/>
                                     <field name="visit_date"/>
                                     <field name="status"/>
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                        <page string="Property Images">
+
+                            <field name="image_ids">
+
+                                <list editable="bottom">
+
+                                    <field name="sequence"/>
+                                    <field name="image"/>
+                                    <field name="name"/>
+
                                 </list>
 
                             </field>

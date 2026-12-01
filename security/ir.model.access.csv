@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_real_estate_property_user,real.estate.property.user,model_real_estate_property,base.group_user,1,1,1,1
 access_real_estate_visit_user,real.estate.visit.user,model_real_estate_visit,base.group_user,1,1,1,1
+access_real_estate_property_image_user,real.estate.property.image.user,model_real_estate_property_image,base.group_user,1,1,1,1

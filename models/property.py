@@ -48,12 +48,23 @@ class Property(models.Model):
         required=True,
     )
 
+    agent_id = fields.Many2one(
+        comodel_name="res.users",
+        string="Agent",
+    )
+
     description = fields.Text(
         string="Description"
     )
 
     image = fields.Image(
         string="Image"
+    )
+
+    image_ids = fields.One2many(
+    comodel_name="real.estate.property.image",
+    inverse_name="property_id",
+    string="Property Images",
     )
 
     status = fields.Selection(
